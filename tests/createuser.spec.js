@@ -4,6 +4,11 @@ const { test, expect } = require('@playwright/test');
 const { DashboardPage } = require('../pages/DashboardPage');
 const { AdminUsersPage } = require('../pages/AdminUsersPage');
 const { LoginPage } = require('../pages/LoginPage');
+const { logout } = require('../utils/hooks');
+
+test.afterEach(async ({ page }) => {
+  await logout(page);
+});
 
 test('TC004: Admin can create and search for an ESS user', {
   tag: ['@Regression', '@Admin'],

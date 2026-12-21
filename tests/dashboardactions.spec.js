@@ -1,7 +1,11 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { DashboardPage } = require('../pages/DashboardPage');
-const { actionSummary, openDashboard } = require('../utils/hooks');
+const { actionSummary, logout, openDashboard } = require('../utils/hooks');
+
+test.afterEach(async ({ page }) => {
+  await logout(page);
+});
 
 test('TC005: Dashboard review actions show review statuses', {
   tag: ['@Regression', '@Admin'],

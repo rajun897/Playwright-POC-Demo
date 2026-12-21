@@ -2,6 +2,11 @@
 const { test, expect } = require('@playwright/test');
 const { LoginPage, requiredCredential } = require('../pages/LoginPage');
 const { DashboardPage } = require('../pages/DashboardPage');
+const { logout } = require('../utils/hooks');
+
+test.afterEach(async ({ page }) => {
+  await logout(page);
+});
 
 test('TC001: Login page title includes OrangeHRM', { tag: ['@Regression', '@Smoke', '@Admin', '@Non-Admin'] }, async ({ page }) => {
   await new LoginPage(page).goto();

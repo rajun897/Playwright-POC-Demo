@@ -6,6 +6,18 @@ const { DashboardPage } = require('../pages/DashboardPage');
 const actionSummary = '**/api/v2/dashboard/employees/action-summary';
 
 /** @param {import('@playwright/test').Page} page */
+async function logout(page) {
+  if (page.url() === 'about:blank' || /\/auth\/login(?:[?#]|$)/.test(page.url())) {
+    return;
+  }
+
+  await page.locator('.oxd-userdropdown-tab').click();
+  await page.getByRole('menuitem', { name: 'Logout' }).click();
+  await expect(page).toHaveURL(/\/auth\/login(?:[?#]|$)/);
+  await expect(new LoginPage(page).loginButton).toBeVisible();
+}
+
+/** @param {import('@playwright/test').Page} page */
 async function openDashboard(page) {
   const initialSummary = page.waitForResponse(actionSummary);
   await new LoginPage(page).loginAsAdmin();
@@ -22,4 +34,4 @@ async function openDashboard(page) {
   return { dashboard, actions: body.data };
 }
 
-module.exports = { actionSummary, openDashboard };
+module.exports = { actionSummary, logout, openDashboard };

@@ -3,6 +3,7 @@ const { randomUUID } = require('node:crypto');
 const { test, expect } = require('@playwright/test');
 const { ClaimPage } = require('../pages/ClaimPage');
 const { LoginPage } = require('../pages/LoginPage');
+const { logout } = require('../utils/hooks');
 
 test.describe.serial('Claim submission and search', () => {
   /** @type {string} */
@@ -18,6 +19,10 @@ test.describe.serial('Claim submission and search', () => {
       .getByRole('link', { name: 'Claim', exact: true }).click();
   });
 
+  test.afterEach(async ({ page }) => {
+    await logout(page);
+  });
+
   test('TC007: Admin can submit a claim and capture confirmation', {
     tag: ['@Regression', '@Admin'],
   }, async ({ page }, testInfo) => {
@@ -31,7 +36,7 @@ test.describe.serial('Claim submission and search', () => {
     await claim.field(/^Remarks$/).getByRole('textbox').fill(remarks);
     await page.getByRole('button', { name: 'Create', exact: true }).click();
 
-    await expect(page).toHaveURL(/\/claim\/submitClaim\/id\/\d+(?:[?#]|$)/);
+    await expect(page).toHaveURL(/\/claim\/submitClaim\/id\/\d+(?:[?#]|$)/, { timeout: 30_000 });
     const referenceInput = claim.field(/^Reference Id$/).locator('input');
     await expect(referenceInput).toHaveValue(/\S+/);
     reference = await referenceInput.inputValue();

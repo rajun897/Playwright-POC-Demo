@@ -36,7 +36,7 @@ Captured statuses cover the review rows displayed on the first results page.
 To submit a claim and verify it appears in My Claims, run:
 
 ```powershell
-npx playwright test submit-claim.spec.js --project=chromium
+npx playwright test claimregistration.spec.js --project=chromium
 ```
 
 The two serial tests submit a claim and then search for its reference ID; run
@@ -48,6 +48,8 @@ each create additional claims.
 `LoginPage.loginAsAdmin()` handles the shared admin login flow. The helper in
 `utils/hooks.js`, `openDashboard`, uses it and also loads and validates the
 dashboard action summary for dashboard tests.
+The shared `logout` helper runs after each test and signs out authenticated
+users, including when a test fails; it skips pages that never logged in.
 
 The tests default to the public OrangeHRM demo. To use another deployment, set
 `BASE_URL` in `.env` or the environment to its origin. The demo is shared and its
